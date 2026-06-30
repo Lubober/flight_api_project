@@ -1,13 +1,15 @@
 import requests
 from datetime import datetime, timedelta
 import os
-from dotenv import load_dotenv
-load_dotenv()
+import json
+
+with open("credentials.json", "r", encoding="utf-8") as f:
+    config = json.load(f)
 
 
 TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
-CLIENT_ID = os.environ.get("CLIENT_ID")
-CLIENT_SECRET =  os.environ.get("CLIENT_SECRET")
+CLIENT_ID = config["clientId"]
+CLIENT_SECRET =  config["clientSecret"]
 
 
 # How many seconds before expiry to proactively refresh the token.

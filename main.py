@@ -7,25 +7,23 @@ import io
 import os
 from dotenv import load_dotenv
 from datetime import datetime
-load_dotenv()
-DB_URL=os.environ.get("DB_URL")
-
 from sqlalchemy import create_engine
-engine = create_engine(
-    f"postgresql+psycopg2://{DB_URL}"
-)
+
+load_dotenv()
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+engine = create_engine("sqlite:///aircraft_positions.db")
 
 url = "https://opensky-network.org/api/states/all"
 
 tokens = TokenManager()
 
 params = {
-    "lamin": 51.29945978427567,
-    "lamax": 51.681382672812106,
-    "lomin": -0.5029202491615262,
-    "lomax": 0.22824316197025127
+# "lamin": 51.29945978427567,
+# "lamax": 51.681382672812106,
+# "lomin": -0.5029202491615262,
+# "lomax": 0.22824316197025127
 }
 
 response = requests.get(url, headers=tokens.headers(),params=params) 

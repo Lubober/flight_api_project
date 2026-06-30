@@ -2,3 +2,5 @@
 __pycache__*
 *.log
 token_output.txt
+credentials.json
+aircraft_positions.db
