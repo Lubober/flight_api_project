@@ -55,6 +55,7 @@ df=df.with_columns(
     pl.from_epoch(pl.col("last_contact"), time_unit="s").alias("last_contact"),
     pl.from_epoch(pl.lit(data["time"]), time_unit="s").alias("fetched_at") 
 )
+
 df.write_database(
     table_name="aircraft_positions",
     connection=engine,

@@ -4,3 +4,4 @@ __pycache__*
 token_output.txt
 credentials.json
 aircraft_positions.db
+.python-version
