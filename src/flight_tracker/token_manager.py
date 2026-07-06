@@ -62,6 +62,7 @@ class TokenManager:
         self.token = data["access_token"]
 
         expires_in = data.get("expires_in", 1800)
+
         self.expires_at = datetime.now() + timedelta(
             seconds=expires_in - TOKEN_REFRESH_MARGIN
         )
